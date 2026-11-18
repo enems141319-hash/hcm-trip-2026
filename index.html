@@ -439,52 +439,51 @@ document.getElementById("lb").onclick = () => document.getElementById("lb").clas
 
 /* ---------- itinerary data ---------- */
 const DAYS = [
- { id:"d1", tab:"Day 1", date:"12/4（五）", title:"抵達胡志明 ＋ 龍蝦晚餐 ＋ 阮惠街夜景",
-   sum:"搭機日不排遠：入住、游泳放電，晚上吃 Chài Village 龍蝦海鮮、逛阮惠步行街看聖誕燈。",
+ { id:"d1", tab:"Day 1", date:"12/4（五）", title:"阮惠步行街 ＋ 龍蝦吃到飽 ＋ 美甲按摩",
+   sum:"老婆的安排：傍晚到飯店後散步到阮惠步行街，吃 Chài Village 龍蝦吃到飽、拍咖啡公寓，最後做指甲按摩。",
    stops:[
     {t:"10:30",h:"小港機場報到",e:"🛫",d:"VJ885 12:45 起飛。VietJet 為廉航，行李額度依訂單，隨身行李會量重。",tips:["E-VISA 紙本、護照放隨身包","機上餐點需加購，可先帶點小零食給小孩"]},
-    {t:"14:55",h:"抵達新山一機場 T2",e:"🛬",d:"入境、領行李約 45–60 分鐘。出關後可在機場換少量越南盾、開通網卡。",tips:["出口有 Grab 上車點，跟著 Grab 指示牌走"]},
-    {t:"16:00",h:"Grab 到 Rivergate 入住",e:"🏙️",d:"約 9 公里，週五傍晚塞車抓 30–50 分鐘。check-in 後休息，讓小孩在泳池放電。",map:"Rivergate Residence 151 Ben Van Don District 4",tips:["泳池開放時間以現場公告為準"]},
-    {t:"17:15",h:"🍴 飯店旁水果冰沙 Sinh tố",img:"Sinh tố bơ.jpg",e:"🥭",d:"必吃清單！Rivergate 步行約 4 分鐘的 Hoàng Diệu 路邊冰沙攤，酪梨、芒果、百香果現打，先來一杯消暑再出門吃晚餐。",map:"Sinh tố Hoàng Diệu Quận 4",tips:["小孩推薦芒果（xoài）或酪梨（bơ），可說 ít đường＝少糖"]},
-    {t:"18:00",h:"🍴 晚餐：Chài Village 龍蝦海鮮吃到飽",img:"chai-village",e:"🦞",d:"老婆指定！阮惠街上的人氣海鮮店（Google 4.8 分、1.1 萬則評論），招牌是現烤起司龍蝦、焗烤生蠔、烤蝦。從飯店 Grab 約 10 分鐘，吃完對面就是咖啡公寓和步行街，動線最順。",map:"Chài Village 99 Nguyễn Huệ Saigon Garden",gq:"Chai Village Saigon lobster",tips:["營業 17:00–22:00，每週二公休（12/4 週五有開）","用 Facebook Messenger 搜尋「Chài Village」預約，建議出發前一週先訂","招牌不明顯：在 Saigon Garden 大樓、星巴克旁邊的入口進去，搭專屬電梯上樓","部分座位是半戶外比較熱，訂位時可要求冷氣區"]},
-    {t:"19:45",h:"阮惠步行街 ＋ 咖啡公寓",img:"Walking_Street_Night_view_2018.jpg",e:"✨",d:"市政廳前的寬闊步行街，晚上有音樂噴泉與人潮，12 月有聖誕燈飾。42 號「咖啡公寓」整棟老公寓都是咖啡店，挑一間有陽台的坐下喝飲料、看夜景。",map:"The Cafe Apartments 42 Nguyen Hue",tips:["咖啡公寓電梯要付費（約 3,000₫/人），走樓梯也可以","不想走路就搭 Grab 回飯店（約 10 分鐘）"]},
-    {t:"21:00",h:"回飯店休息",e:"🛏️",d:"第一天早點睡，明早出發看粉紅教堂。"}
+    {t:"14:55",h:"抵達新山一機場 T2",e:"🛬",d:"入境、領行李約 45–60 分鐘。出關後可在機場換少量越南盾、開通網卡，再叫 Grab 到飯店（約 9 公里，週五傍晚塞車抓 30–50 分鐘）。",tips:["出口有 Grab 上車點，跟著 Grab 指示牌走"]},
+    {t:"17:00",h:"抵達 Rivergate 飯店",e:"🏙️",d:"Check-in、放行李、稍微休息。",map:"Rivergate Residence 151 Ben Van Don District 4"},
+    {t:"17:30",h:"散步到阮惠步行街",img:"Walking_Street_Night_view_2018.jpg",e:"🚶",d:"從飯店過橋走到阮惠步行街約 2 公里（25–30 分鐘），沿路看西貢河。12 月已有聖誕燈飾。帶小孩走不動就叫 Grab（約 10 分鐘）。",map:"Nguyen Hue Walking Street",tips:["過馬路保持穩定速度、牽好小孩"]},
+    {t:"18:00",h:"🍴 晚餐：Chài Village 龍蝦海鮮吃到飽",img:"chai-village",e:"🦞",d:"老婆指定！阮惠街上的人氣海鮮店，招牌是現烤起司龍蝦、焗烤生蠔、烤蝦。",map:"Chài Village 99 Nguyễn Huệ Saigon Garden",gq:"Chai Village Saigon lobster",tips:["營業 17:00–22:00，每週二公休（12/4 週五有開）","用 Facebook Messenger 搜尋「Chài Village」預約","在 Saigon Garden 大樓、星巴克旁的入口進去，搭專屬電梯上樓","部分座位半戶外較熱，訂位時可要求冷氣區"]},
+    {t:"19:45",h:"拍咖啡公寓外觀",img:"42 Nguyen Hue Boulevard, Saigon (53547606514).jpg",e:"📸",d:"42 號咖啡公寓就在 Chài Village 斜對面，晚上整棟亮燈最好拍。從步行街中間往公寓方向拍，可以拍到整棟。",map:"The Cafe Apartments 42 Nguyen Hue",gq:"The Cafe Apartments 42 Nguyen Hue night"},
+    {t:"20:15",h:"💅 做指甲、按摩：Lisa Nail & Spa",e:"💅",d:"從阮惠街 Grab 約 5 分鐘（217–219 Lê Thánh Tôn）。一家店就能做凝膠美甲、越式洗頭、按摩，爸爸和小孩可以做腳底按摩。",map:"Lisa Nail & Spa 217 Le Thanh Ton",gq:"Lisa Nail & Spa Le Thanh Ton Saigon",tips:["營業約 09:00–24:00，建議先預約","參考價：基本凝膠上色 150,000₫（≈NT$190）、越式頭皮洗護 45 分 200,000₫（≈NT$250）"]},
+    {t:"22:00",h:"Grab 回飯店休息",e:"🛏️",d:"約 10 分鐘回 Rivergate。"}
    ]},
- { id:"d2", tab:"Day 2", date:"12/5（六）", title:"粉紅教堂 ＋ Pizza 4P's ＋ 百貨 ＋ 夜市 ＋ 按摩",
-   sum:"粉紅教堂週六只開放上午、週日不開放參觀，所以排在今天早上。中午吃 Pizza 4P's、下午吹冷氣逛百貨，晚上逛夜市、給老婆做美甲按摩。",
+ { id:"d2", tab:"Day 2", date:"12/5（六）", title:"粉紅教堂 ＋ 鐵板牛肉 ＋ 錦鯉咖啡 ＋ 披薩 ＋ 濱城 ＋ 裴援街",
+   sum:"老婆的安排：粉紅教堂拍照 → 鐵板牛肉 → 錦鯉咖啡 → 披薩 → 濱城市場 → 裴援街 → 按摩。上午都在第三郡／富潤郡，下午回第一郡，路線很順。",
    stops:[
-    {t:"08:00",h:"🍴 早餐：Phở Hòa Pasteur 河粉",img:"Pho_in_Saigon.jpg",e:"🍜",d:"西貢最有名的老字號牛肉河粉之一，就在去粉紅教堂的路上（第三郡 260C Pasteur）。",map:"Pho Hoa Pasteur 260C Pasteur",tips:["桌上的油條可以泡湯吃，吃多少付多少"]},
-    {t:"09:00",h:"粉紅教堂（新定教堂）",img:"Tan_Dinh_Church.jpg",e:"⛪",d:"1876 年建成、整棟粉紅色的哥德＋羅馬式教堂，是西貢最好拍的地方。從對面人行道拍全景最美。",map:"Tan Dinh Church 289 Hai Ba Trung",tips:["週六下午、週日不開放參觀，只能早上來","建議穿有袖上衣、過膝褲裙","對面的新定市場可以順逛布料雜貨"]},
-    {t:"10:00",h:"🍴 Cộng Cà Phê 椰子咖啡",img:"Vietnamese_coffee_with_milk_and_ice.jpg",e:"🥥",d:"老婆清單上的那杯椰奶冰沙咖啡！Cộng 是軍綠色復古裝潢的連鎖咖啡，市區分店很多，小孩可點椰子冰沙或優格。",map:"Cong Ca Phe Ho Chi Minh District 1",tips:["招牌：Cốt Dừa Cà Phê（椰奶咖啡冰沙）"]},
-    {t:"11:00",h:"中央郵局 ＋ 聖母大教堂外觀",img:"Central_Post_Office,_Ho_Chi_Minh_City.jpg",e:"📮",d:"法式殖民建築的中央郵局內部超美，可以買明信片直接寄回台灣給自己。旁邊的聖母大教堂仍在整修，看外觀＋聖誕燈；旁邊的書街很適合帶小孩逛。",map:"Saigon Central Post Office",tips:["郵局內有冷氣，可以休息一下","聖母大教堂預計 2027 年底才完工"]},
-    {t:"12:00",h:"🍴 午餐：Pizza 4P's（Lê Thánh Tôn 店）",e:"🍕",d:"老婆清單上的必吃！日式手法的拿坡里披薩，招牌是自製布拉塔起司火腿披薩、四種起司披薩。冷氣餐廳，小孩吃得習慣。從郵局走過來或 Grab 5 分鐘。",map:"Pizza 4P's Le Thanh Ton Ho Chi Minh",gq:"Pizza 4P's Le Thanh Ton Saigon",tips:["週末很難訂位，請出發前先上官網 pizza4ps.com 訂 12/5 午餐","營業約 11:00–23:00"]},
-    {t:"13:30",h:"Saigon Centre / 高島屋：逛街吹冷氣",img:"Saigon_Centre_2024-01-07_1.jpg",e:"🛍️",d:"市中心最好逛的百貨，逛品牌、吹冷氣，避開中午最熱的時段；地下超市可以先看伴手禮價格。",map:"Saigon Centre Takashimaya 65 Le Loi"},
-    {t:"15:30",h:"回飯店游泳、午睡",e:"🏊",d:"Grab 約 10 分鐘回 Rivergate，下午留給小朋友玩水。"},
-    {t:"17:45",h:"🏮 夜市晚餐：Hồ Thị Kỷ 夜市＋花市",e:"🏮",d:"胡志明市最像台灣夜市的地方！小吃攤一攤接一攤，炸魷魚、炒粉（bột chiên）、烤串、越南甜湯 Chè 都在這裡吃，一樣約 7,000–70,000₫。外圍是 24 小時的花市，花很便宜，拍照也很漂亮。從飯店 Grab 約 15–20 分鐘（第十郡）。",map:"Chợ ẩm thực Hồ Thị Kỷ Quận 10",gq:"Hồ Thị Kỷ night market food",tips:["營業約 15:00–23:00，傍晚人潮剛起來最好逛","巷子窄、機車多，小孩牽好、包包背前面","必吃：炸魷魚 mực chiên、炒粉 bột chiên、甜湯 chè、椰子水","吃完 Grab 到 Lisa Nail & Spa 約 10–15 分鐘"]},
-    {t:"19:45",h:"Lisa Nail & Spa：美甲＋洗頭＋腳底按摩",e:"💅",d:"老婆清單首選：一家店就能做凝膠美甲、越式洗頭護理、按摩，Google 4.9 分、3,600+ 則評論。爸爸和小孩可以做腳底按摩。",map:"Lisa Nail & Spa 217 Le Thanh Ton",tips:["地址 217–219 Lê Thánh Tôn，營業約 09:00–24:00","參考價：基本凝膠上色 150,000₫（≈NT$190）、越式頭皮洗護 45 分 200,000₫（≈NT$250）","韓系貓眼可能另外加價，先傳圖詢價；週六晚上建議先預約"]}
+    {t:"09:00",h:"（可選）早餐：Phở Hòa Pasteur 河粉",opt:true,img:"Pho_in_Saigon.jpg",e:"🍜",d:"就在粉紅教堂後方，吃完走過去。不過 11:00 就要吃鐵板牛肉，早餐可以吃少一點，或直接跳過。",map:"Pho Hoa Pasteur 260C Pasteur"},
+    {t:"10:00",h:"粉紅教堂拍照",img:"Tan_Dinh_Church.jpg",e:"⛪",d:"1876 年建成、整棟粉紅色的哥德＋羅馬式教堂。從對面人行道拍全景最美。",map:"Tan Dinh Church 289 Hai Ba Trung",tips:["週六只開放上午、下午不開放；週日不開放參觀，今天是最好的時間","穿有袖上衣、過膝褲裙"]},
+    {t:"11:00",h:"🍴 鐵板牛肉 Bò Né",e:"🥩",d:"越式鐵板牛排：熱鐵盤上有牛肉、荷包蛋、肝醬，配法國麵包沾醬吃。最有名的 Bò Né 3 Ngon 只有早上 6–10 點和晚上營業，11 點會撲空，所以排離教堂近、開到下午 1 點的 Bò Né Cô Út（第三郡 Nguyễn Thiện Thuật 公寓區）。",map:"Bò Né Cô Út Nguyễn Thiện Thuật Quận 3",gq:"bò né Saigon sizzling beef",tips:["營業約 06:30–13:00，越晚越可能賣完","13:30 還要吃披薩，可以點 2 份三人分","如果老婆有指定其他家，告訴我再換"]},
+    {t:"12:00",h:"錦鯉咖啡：Oasis Cafe",e:"🐟",d:"錦鯉就游在店內水池裡，座位是下沉式、旁邊就是魚，小孩一定很愛；可以買飼料餵魚。地址 303 Lê Văn Sĩ（富潤郡），從牛肉店 Grab 約 10 分鐘。",map:"Oasis Cafe 303 Le Van Si Phu Nhuan",gq:"Oasis Cafe koi Saigon 303 Le Van Si",tips:["坐魚池區可能會濕，穿拖鞋或涼鞋較方便","如果老婆指定的是別家錦鯉咖啡，告訴我再換"]},
+    {t:"13:30",h:"🍴 吃披薩：Pizza 4P's（Lê Thánh Tôn 店）",e:"🍕",d:"招牌是自製布拉塔起司火腿披薩、四種起司披薩。冷氣餐廳，可以順便休息。從 Oasis Grab 約 15–20 分鐘。",map:"Pizza 4P's Le Thanh Ton Ho Chi Minh",gq:"Pizza 4P's Le Thanh Ton Saigon",tips:["週末很難訂位，請先上官網 pizza4ps.com 訂 12/5 13:30","營業約 11:00–23:00"]},
+    {t:"16:30",h:"濱城市場 Bến Thành",img:"Ben_Thanh_Market_(36350099003).jpg",e:"🧺",d:"買小紀念品、衣服、包包、咖啡豆。從 Pizza 4P's 走路約 10 分鐘。市場大約傍晚收攤，建議先逛、再慢慢往裴援街移動。",map:"Ben Thanh Market",tips:["一定要殺價，先問 2–3 家比價","零食、腰果、咖啡到超市買較便宜"]},
+    {t:"18:30",h:"🍴 裴援街 Bùi Viện：晚餐＋逛街",img:"Bui_Vien_Walking_Street_1.jpg",e:"🎶",d:"背包客夜生活街，燈光音樂熱鬧，路邊有烤肉、海鮮、越式小吃可以邊走邊吃。從濱城市場步行約 15 分鐘。",map:"Bui Vien Walking Street",tips:["越晚越吵，帶小孩建議 20 點前逛","手機包包收好"]},
+    {t:"20:30",h:"按摩",e:"💆",d:"裴援街和附近 Lê Lai 一帶按摩店很多；也可以再去 Lisa Nail & Spa（Grab 約 5 分鐘）。按完 Grab 約 5–10 分鐘回 Rivergate。",map:"foot massage Bui Vien Saigon",tips:["小費一般 50,000–100,000₫／人"]}
    ]},
- { id:"d3", tab:"Day 3", date:"12/6（日）", title:"濱城市場 ＋ 越式午餐 ＋ 西貢河夕陽",
-   sum:"上午買紀念品、吃 Bếp Mẹ Ỉn；下午回飯店休息，傍晚搭 15,000₫ 的水上巴士看夕陽，晚餐就在飯店旁的永慶海鮮街。",
+ { id:"d3", tab:"Day 3", date:"12/6（日）", title:"金魚咖啡廳 ＋ 百貨購物 ＋ Đèn Lồng 越南菜",
+   sum:"老婆的安排：金魚咖啡廳 → 百貨＋午餐＋買東西 → 晚餐 Đèn Lồng 越南菜 → 按摩、走走。",
    stops:[
-    {t:"08:15",h:"🍴 早餐：Bánh Mì Huỳnh Hoa 越式法國麵包",e:"🥖",img:"Bánh_mì.jpg",d:"必吃清單！西貢最有名的法國麵包，夾滿肉鬆、火腿、肉凍、肝醬，一條份量超大，一家三口買 2 條分著吃就夠。店在 26 Lê Thị Riêng，從這裡走到濱城市場約 15 分鐘，或 Grab 5 分鐘。",map:"Banh Mi Huynh Hoa 26 Le Thi Riêng",tips:["2026 年參考價每條約 38,000–78,000₫","常常要排隊，早上去比較快；營業時間出發前用 Google 地圖再確認","小孩怕辣就說 không cay（不要辣）"]},
-    {t:"09:00",h:"濱城市場 Bến Thành",img:"Ben_Thanh_Market_(36350099003).jpg",e:"🧺",d:"胡志明市地標市場，可買小紀念品、衣服、包包、咖啡豆、零食。早上比較涼、店家也都開了。",map:"Ben Thanh Market",tips:["一定要殺價，先問 2–3 家比價","零食、腰果、咖啡到超市買比較便宜、不用殺價","藤編包、奧黛等手工品才適合在這裡買"]},
-    {t:"11:00",h:"🍴 午餐：Bếp Mẹ Ỉn",img:"Bánh_xèo_1.jpg",e:"🥞",d:"老婆清單上的越式家常菜，就在濱城市場後面巷子（136/9 Lê Thánh Tôn）。必點越式煎餅 Bánh xèo、春捲、烤肉米線，適合一家人點菜分享。",map:"Bep Me In 136/9 Le Thanh Ton",tips:["10:30 開門，11 點前到可避開排隊","店員會示範煎餅怎麼包生菜沾醬吃"]},
-    {t:"12:30",h:"二選一：獨立宮 或 SaBi 洗頭",img:"Independence_Palace_Ho_Chi_Minh_city_(38647623045).jpg",e:"🏛️",d:"A. 獨立宮（統一宮）：前南越總統府，庭院有戰車、地下室有作戰指揮室，小男生通常很愛。\nB. 老婆去 SaBi Hairwash & Facial（115 Hàm Nghi，5 分滿分千則評論）做養生洗頭，爸爸帶小孩去咖啡廳或獨立宮。",map:"Independence Palace Ho Chi Minh",tips:["SaBi 建議前一天先預約","獨立宮中午可能休息，出發前查當日開放時間"]},
-    {t:"15:00",h:"回飯店泳池 / 午睡",e:"🏊",d:"最熱的時段回飯店，順便把買的東西整理進行李。"},
-    {t:"17:00",h:"西貢水上巴士・河上看夕陽",img:"Bach_Dang_Station_-_Sai_Gon_Water_Bus.jpg",e:"⛴️",d:"從白藤碼頭（Bạch Đằng）搭市民水上巴士，單程 15,000₫/人，搭到 Thủ Thiêm 或 Bình An 再搭回來，約 1 小時，夕陽配天際線，小孩會很興奮。",map:"Bach Dang Waterbus Station 10B Ton Duc Thang",tips:["週末營運到較晚，班次以官網 saigonwaterbus.com 為準","可以先在碼頭的咖啡店等船"]},
-    {t:"18:30",h:"🍴 晚餐：永慶街 Vĩnh Khánh 海鮮小吃街",e:"🦐",d:"就在 Rivergate 旁邊（步行約 5 分），整條街都是烤海鮮、炒螺、烤肉，西貢人週末晚餐的熱門地點。",map:"Vinh Khanh Food Street District 4",tips:["點菜前先看價目或問價","不吃螺也有烤蝦、烤肉、炒飯"]},
-    {t:"20:00",h:"（可選）裴援街 或 濱城夜市 走走",img:"Bui_Vien_Walking_Street_1.jpg",e:"🎶",d:"二選一：①裴援街：背包客夜生活街，燈光音樂很熱鬧，步行約 10 分鐘，有小朋友就走一小段感受氣氛。②濱城夜市：晚上 7 點後濱城市場外圍會擺出夜間攤位，逛衣服、紀念品、小吃，氣氛比較適合小孩。",map:"Bui Vien Walking Street",tips:["手機包包收好","今晚把大件行李先打包，明天要換飯店"]}
+    {t:"09:30",h:"金魚咖啡廳",e:"🐠",d:"老婆指定的金魚咖啡廳。我還不確定是哪一家，告訴我店名我就把地址、營業時間補上。",gq:"Saigon goldfish cafe fish pond glass floor",tips:["若找不到，Oasis Cafe 以外，胡志明也有地板下有魚池的書店咖啡廳可以替代"]},
+    {t:"12:00",h:"百貨＋午餐＋買東西：Saigon Centre / 高島屋",img:"Saigon_Centre_2024-01-07_1.jpg",e:"🛍️",d:"市中心最好逛的百貨，地下樓層美食街選擇多，小孩吃得習慣。高島屋超市可以先買部分伴手禮（Marou、Alluvia 巧克力、芒果乾、腰果）。",map:"Saigon Centre Takashimaya 65 Le Loi",tips:["中午最熱的時段待在室內最舒服","買太多可以先 Grab 回飯店放（約 10 分鐘）"]},
+    {t:"15:30",h:"（可選）回飯店游泳、休息",opt:true,e:"🏊",d:"晚餐前回 Rivergate 讓小孩玩水、大人休息，順便整理今天買的東西。"},
+    {t:"18:00",h:"🍴 晚餐：Đèn Lồng 越南家常菜",e:"🏮",d:"老婆指定！130 Nguyễn Trãi（第一郡，濱城市場附近），會安古城風格裝潢、掛滿燈籠，越南家常菜適合點多道一起分享。",map:"Den Long Home Cooked Vietnamese Restaurant 130 Nguyen Trai",gq:"Den Long restaurant 130 Nguyen Trai Saigon",tips:["沒有冷氣、只有大電扇，穿涼快一點","週日晚上人多，建議先訂位"]},
+    {t:"19:30",h:"按摩、走走",e:"💆",d:"Đèn Lồng 附近就是濱城市場和裴援街一帶，按摩店很多。按完可以走走：濱城市場晚上 7 點後外圍有夜間攤位，或回飯店附近的永慶街吃宵夜。",map:"Ben Thanh Night Market",tips:["今晚把大件行李先打包，明天要換飯店"]},
+    {t:"20:00",h:"（可選）Hồ Thị Kỷ 夜市",opt:true,e:"🏮",d:"想逛最像台灣的夜市就 Grab 15 分鐘到第十郡 Hồ Thị Kỷ：炸魷魚、炒粉、甜湯、烤串，旁邊是 24 小時花市。",map:"Chợ ẩm thực Hồ Thị Kỷ Quận 10",gq:"Hồ Thị Kỷ night market food"}
    ]},
- { id:"d4", tab:"Day 4", date:"12/7（一）", title:"換飯店 ＋ 大壩森水上樂園 ＋ 最後採購",
-   sum:"大壩森每週二公休，週一剛好開放、人也比週末少；它就在機場西南方約 15 分鐘，玩完回機場飯店最順。",
+ { id:"d4", tab:"Day 4", date:"12/7（一）", title:"咖啡 ＋ 法國麵包 ＋ 買東西 ＋ 大壩森玩水",
+   sum:"老婆的安排：咖啡 → 法國麵包 → 買東西 → 13:30 去玩水 → 18:00 回住宿。大壩森每週二公休，週一有開、人也比週末少，而且離機場飯店很近。",
    stops:[
-    {t:"08:00",h:"🍴 早餐、最後一杯越南冰咖啡、打包",e:"☕",d:"必吃清單：越南冰咖啡 Cà phê sữa đá（滴漏咖啡＋煉乳＋冰塊），Rivergate 旁的 Highlands Coffee 步行 4 分。慢慢吃早餐，確認沒有東西留在公寓。"},
-    {t:"09:30",h:"Rivergate 退房 → Yoko 寄放行李",e:"🧳",d:"Grab 到 Yoko Airport Saigon Hotel（43–45 Yên Thế, 新平郡），約 30–40 分鐘。還沒到入住時間，先請櫃台寄放行李。",map:"Yoko Airport Saigon Hotel 43 Yen The",tips:["行李多建議叫 GrabCar 7 座","把泳衣、毛巾、防曬放在隨身小包帶走"]},
-    {t:"10:45",h:"大壩森水上樂園 Đầm Sen",img:"Dam-sen-water-park-tuonglamphotos.jpg",e:"🌊",d:"老婆清單上的玩水首選！造浪池、漂漂河、兒童戲水區、各式滑水道。130–139 公分的小朋友已經可以玩兩種主要滑水道。",map:"Dam Sen Water Park 3 Hoa Binh",tips:["票價：大人（>1.4m）220,000₫、兒童（0.8–1.4m）180,000₫","售票到 16:30、設施約 17:30 關閉，18:00 閉園","每週二公休！（12/8 就不能去）","禁帶外食，午餐在園內吃；有置物櫃"]},
-    {t:"15:30",h:"離園 → Yoko 入住、洗澡休息",e:"🏨",d:"Grab 約 15–20 分鐘回飯店，沖澡、吹頭髮、小睡一下。"},
-    {t:"17:00",h:"🍴 晚餐：Cơm Tấm Ba Ghiền 碎米飯",img:"Cơm tấm SG (cơm sườn) ng27th9n2020 (1).jpg",e:"🍚",d:"必吃清單！米其林必比登推薦的碎米飯，招牌是比盤子還大的炭烤豬排，就在 Yoko 旁邊的富潤郡（84 Đặng Văn Ngữ），Grab 約 10 分鐘。",map:"Com Tam Ba Ghien 84 Dang Van Ngu",tips:["營業約 07:30–20:30，尖峰時段要等","價格約 75,000–145,000₫／份，一份豬排就很大，小孩可以跟大人分"]},
-    {t:"18:15",h:"Lotte Mart 新平店：伴手禮一次買齊",e:"🛒",d:"20 Cộng Hòa，離 Yoko 很近。超市可一次買齊 Marou、Alluvia 巧克力、Ohla 芒果乾、帶皮腰果、越南咖啡。",map:"Lotte Mart Cong Hoa 20 Cong Hoa Tan Binh",tips:["對照下方「伴手禮清單」打勾","樓上美食街可以買宵夜或飲料"]},
-    {t:"20:30",h:"回飯店打包、早睡",e:"😴",d:"液體、醬料放託運；請櫃台預約明早 05:15 的接送（飯店提供付費機場接送）或明早直接叫 Grab。",tips:["設好 04:45 的鬧鐘（越南比台灣慢 1 小時！手機會自動切換）"]}
+    {t:"08:00",h:"🍴 咖啡",img:"Cộng Cà Phê coffee milk.jpg",e:"☕",d:"最後一杯越南咖啡。推薦 Cộng Cà Phê 的椰奶咖啡冰沙，或飯店旁 Highlands Coffee（步行 4 分）的越南冰咖啡。",map:"Cong Ca Phe Ho Chi Minh District 1"},
+    {t:"09:00",h:"🍴 法國麵包 Bánh Mì",img:"Bánh_mì.jpg",e:"🥖",d:"首選名店 Bánh Mì Huỳnh Hoa（26 Lê Thị Riêng），份量超大，三人買 2 條就夠。",map:"Banh Mi Huynh Hoa 26 Le Thi Rieng",tips:["Huỳnh Hoa 的營業時間各網站寫法不一（有的寫下午才開），出發前用 Google 地圖確認；沒開就買路邊攤，一樣好吃","小孩怕辣說 không cay（不要辣）"]},
+    {t:"10:00",h:"買東西",img:"Roasted Cashew Nuts (52746470588).jpg",e:"🛒",d:"最後補伴手禮（對照下方伴手禮清單）。超市價格標示清楚不用殺價；濱城市場附近的超市、Circle K 都買得到腰果、芒果乾、巧克力。",tips:["11:30 前回飯店，12:00 前要退房"]},
+    {t:"11:30",h:"Rivergate 退房 → Yoko 寄放行李",e:"🧳",d:"Grab 到 Yoko Airport Saigon Hotel（43–45 Yên Thế, 新平郡），約 30–40 分鐘。還沒到入住時間，先請櫃台寄放行李，順便在附近吃午餐。",map:"Yoko Airport Saigon Hotel 43 Yen The",tips:["行李多建議叫 GrabCar 7 座","泳衣、毛巾、防曬放隨身小包"]},
+    {t:"13:30",h:"去玩水：大壩森水上樂園 Đầm Sen",img:"Dam-sen-water-park-tuonglamphotos.jpg",e:"🌊",d:"造浪池、漂漂河、兒童戲水區、各式滑水道。130–139 公分的小朋友已經可以玩兩種主要滑水道。從 Yoko Grab 約 15–20 分鐘。",map:"Dam Sen Water Park 3 Hoa Binh",tips:["票價：大人（>1.4m）220,000₫、兒童（0.8–1.4m）180,000₫","售票到 16:30、設施約 17:30 關閉，18:00 閉園","每週二公休","禁帶外食；有置物櫃"]},
+    {t:"18:00",h:"回住宿 Yoko、洗澡休息",e:"🏨",d:"Grab 約 15–20 分鐘回飯店入住。"},
+    {t:"19:00",h:"（可選）晚餐：Cơm Tấm Ba Ghiền 碎米飯",opt:true,img:"Cơm tấm SG (cơm sườn) ng27th9n2020 (1).jpg",e:"🍚",d:"米其林必比登推薦，炭烤豬排比盤子還大，離 Yoko 約 10 分鐘（84 Đặng Văn Ngữ）。吃完可順路到 Lotte Mart 新平店（20 Cộng Hòa）補最後的伴手禮。",map:"Com Tam Ba Ghien 84 Dang Van Ngu",tips:["營業約 07:30–20:30，19 點前到比較保險"]},
+    {t:"20:30",h:"打包、早睡",e:"😴",d:"液體、醬料放託運；請櫃台預約明早 05:15 的接送或直接叫 Grab。",tips:["設好 04:45 的鬧鐘"]}
    ]},
  { id:"d5", tab:"Day 5", date:"12/8（二）", title:"早班機回高雄",
    sum:"什麼都不排，安全準時上飛機最重要。",
@@ -499,14 +498,11 @@ const DAYS = [
 /* ---------- extra photos ---------- */
 const SET_IMG = {
  "抵達新山一機場":"Airport, Ho Chi Minh (LRM 20230823 150623-RR).jpg",
- "Grab 到 Rivergate":"Rivergate Residence, phường 6, quận 4, thành phố hồ chí minh.jpg",
  "Cộng Cà Phê 椰子咖啡":"Cộng Cà Phê coffee milk.jpg",
  "Ben Thanh Street Food Market":"Ben Thanh Market at Night (16197713274).jpg",
  "永慶街":"Ăn món ốc móng tay ở quán Sài Gòn năm 2013 (20130518 212422).jpg",
- "最後一杯越南咖啡":"Ca Phe Sua Da.jpg",
- "Lotte Mart":"Roasted Cashew Nuts (52746470588).jpg",
  "出發去機場":"Airport, Ho Chi Minh (LRM 20230823 150623-RR).jpg",
- "阮惠步行街":"42 Nguyen Hue Boulevard, Saigon (53547606514).jpg"
+ "_none_":""
 };
 const GQ = {
  "Pizza 4P's":"Pizza 4P's Le Thanh Ton Saigon","Lisa Nail":"Lisa Nail & Spa Le Thanh Ton Saigon","阮惠步行街":"The Cafe Apartments 42 Nguyen Hue","Grab 到 Rivergate":"Rivergate Residence Saigon",
@@ -549,7 +545,7 @@ function renderDay(){
     sc.className = "sc" + (s.img ? " hasimg":"");
     if(s.img) sc.appendChild(photo(s.img, s.e, s.h));
     const body = document.createElement("div"); body.className="body";
-    body.innerHTML = `<h4>${(s.img || /^\p{Extended_Pictographic}/u.test(s.h)) ? "" : (s.e||"")+" "}${s.h}</h4><p>${s.d.replace(/\n/g,"<br>")}</p>` +
+    body.innerHTML = `<h4>${(s.img || /^\p{Extended_Pictographic}/u.test(s.h)) ? "" : (s.e||"")+" "}${s.opt?'<span class="tag t-sun">可選</span>':""}${s.h.replace(/^（可選）/,"")}</h4><p>${s.d.replace(/\n/g,"<br>")}</p>` +
       (s.tips ? `<div class="more" id="m-${key}"><ul class="tips">${s.tips.map(x=>`<li>${x}</li>`).join("")}</ul></div>` : "");
     const act = document.createElement("div"); act.className="actions";
     const cb = document.createElement("button");
@@ -608,18 +604,21 @@ renderTabs(); renderDay();
 /* ---------- food ---------- */
 const FOOD = [
  {n:"Chài Village 龍蝦海鮮",c:"清單",k:"西式／海鮮",img:"chai-village",e:"🦞",d:"老婆指定！龍蝦海鮮吃到飽，現烤起司龍蝦、焗烤生蠔。",w:"99 Nguyễn Huệ｜FB Messenger 訂位｜週二公休",day:"d1",when:"Day 1 晚餐",q:"Chai Village Saigon lobster"},
- {n:"Hồ Thị Kỷ 夜市",c:"推薦",k:"小吃",img:"",e:"🏮",d:"最像台灣夜市！炸魷魚、炒粉、烤串、甜湯一路吃，旁邊是 24 小時花市。",w:"第十郡，15:00–23:00",day:"d2",when:"Day 2 晚餐",q:"Ho Thi Ky night market food"},
- {n:"Pizza 4P's",c:"清單",k:"西式／海鮮",img:"",e:"🍕",d:"布拉塔起司火腿披薩、四種起司披薩。小孩最安全的選擇。",w:"Lê Thánh Tôn 店｜需訂位",day:"d2",when:"Day 2 午餐"},
- {n:"Bếp Mẹ Ỉn",c:"清單",k:"越菜",img:"Bánh_xèo_1.jpg",e:"🥞",d:"越式煎餅、春捲、家常菜，適合多人分食。",w:"136/9 Lê Thánh Tôn",day:"d3",when:"Day 3 午餐"},
- {n:"Cộng Cà Phê 椰子咖啡",c:"清單",k:"咖啡甜點",img:"Cộng Cà Phê coffee milk.jpg",e:"🥥",d:"椰奶冰沙＋咖啡，西貢必喝。",w:"市區多家分店",day:"d2",when:"Day 2 上午"},
+ {n:"鐵板牛肉 Bò Né",c:"清單",k:"越菜",img:"",e:"🥩",d:"越式鐵板牛排：牛肉、荷包蛋、肝醬配法國麵包。",w:"Bò Né Cô Út（第三郡）06:30–13:00",day:"d2",when:"Day 2 11:00",q:"bò né Saigon sizzling beef"},
+ {n:"錦鯉咖啡 Oasis Cafe",c:"清單",k:"咖啡甜點",img:"",e:"🐟",d:"錦鯉游在店裡的水池，座位就在魚旁邊，可以餵魚。",w:"303 Lê Văn Sĩ（富潤郡）",day:"d2",when:"Day 2 12:00",q:"Oasis Cafe koi Saigon 303 Le Van Si"},
+ {n:"Đèn Lồng 越南家常菜",c:"清單",k:"越菜",img:"",e:"🏮",d:"會安風格燈籠裝潢，越南家常菜多人分享。沒有冷氣。",w:"130 Nguyễn Trãi（第一郡）",day:"d3",when:"Day 3 晚餐",q:"Den Long restaurant 130 Nguyen Trai Saigon"},
+ {n:"Hồ Thị Kỷ 夜市",c:"推薦",k:"小吃",img:"",e:"🏮",d:"最像台灣夜市！炸魷魚、炒粉、烤串、甜湯一路吃，旁邊是 24 小時花市。",w:"第十郡，15:00–23:00",day:"d3",when:"Day 3 可選",q:"Ho Thi Ky night market food"},
+ {n:"Pizza 4P's",c:"清單",k:"西式／海鮮",img:"",e:"🍕",d:"布拉塔起司火腿披薩、四種起司披薩。小孩最安全的選擇。",w:"Lê Thánh Tôn 店｜需訂位",day:"d2",when:"Day 2 13:30"},
+ {n:"Bếp Mẹ Ỉn",c:"清單",k:"越菜",img:"Bánh_xèo_1.jpg",e:"🥞",d:"越式煎餅、春捲、家常菜，適合多人分食。",w:"136/9 Lê Thánh Tôn｜備選（濱城市場後面）"},
+ {n:"Cộng Cà Phê 椰子咖啡",c:"清單",k:"咖啡甜點",img:"Cộng Cà Phê coffee milk.jpg",e:"🥥",d:"椰奶冰沙＋咖啡，西貢必喝。",w:"市區多家分店",day:"d4",when:"Day 4 咖啡"},
  {n:"Ben Thanh Street Food Market",c:"清單",k:"小吃",img:"Ben Thanh Market at Night (16197713274).jpg",e:"🍢",d:"有冷氣的室內小吃廣場，各點各的。離飯店近，下雨或太熱時的晚餐備案。",w:"Thủ Khoa Huân｜備案"},
- {n:"牛肉河粉 Phở",c:"推薦",k:"越菜",img:"Pho_in_Saigon.jpg",e:"🍜",d:"推薦老字號 Phở Hòa Pasteur，湯頭清甜。",w:"260C Pasteur, 第三郡",day:"d2",when:"Day 2 早餐"},
- {n:"越式法國麵包 Bánh mì",c:"推薦",k:"小吃",img:"Bánh_mì.jpg",e:"🥖",d:"名店 Bánh Mì Huỳnh Hoa 份量超大，一家三口買 2 條分著吃。",w:"26 Lê Thị Riêng",day:"d3",when:"Day 3 早餐"},
- {n:"碎米飯 Cơm tấm",c:"推薦",k:"越菜",img:"Cơm tấm SG (cơm sườn) ng27th9n2020 (1).jpg",e:"🍚",d:"米其林必比登 Cơm Tấm Ba Ghiền，炭烤豬排比盤子還大。",w:"84 Đặng Văn Ngữ（Yoko 附近）",day:"d4",when:"Day 4 晚餐"},
- {n:"永慶街海鮮 Vĩnh Khánh",c:"推薦",k:"小吃",img:"Ăn món ốc móng tay ở quán Sài Gòn năm 2013 (20130518 212422).jpg",e:"🦐",d:"烤海鮮、炒螺、烤肉，西貢人的宵夜街。",w:"Rivergate 步行 5 分",day:"d3",when:"Day 3 晚餐"},
- {n:"路邊水果冰沙 Sinh tố",c:"推薦",k:"咖啡甜點",img:"Sinh tố bơ.jpg",e:"🥭",d:"酪梨、芒果、百香果冰沙，一杯幾十台幣，消暑首選。",w:"Hoàng Diệu 路邊攤，距飯店步行 4 分",day:"d1",when:"Day 1 傍晚"},
- {n:"越南甜湯 Chè",c:"推薦",k:"咖啡甜點",img:"Chè bà ba.jpg",e:"🍧",d:"椰奶、綠豆、珍珠、仙草，像越南版剉冰。",w:"Hồ Thị Kỷ 夜市",day:"d2",when:"Day 2 夜市"},
- {n:"越南冰咖啡 Cà phê sữa đá",c:"推薦",k:"咖啡甜點",img:"Ca Phe Sua Da.jpg",e:"☕",d:"濃縮滴漏咖啡＋煉乳＋冰塊，大人一天一杯。",w:"Highlands（飯店旁）或任何咖啡店",day:"d4",when:"Day 4 早餐"}
+ {n:"牛肉河粉 Phở",c:"推薦",k:"越菜",img:"Pho_in_Saigon.jpg",e:"🍜",d:"推薦老字號 Phở Hòa Pasteur，湯頭清甜。",w:"260C Pasteur, 第三郡",day:"d2",when:"Day 2 可選早餐"},
+ {n:"越式法國麵包 Bánh mì",c:"推薦",k:"小吃",img:"Bánh_mì.jpg",e:"🥖",d:"名店 Bánh Mì Huỳnh Hoa 份量超大，一家三口買 2 條分著吃。",w:"26 Lê Thị Riêng",day:"d4",when:"Day 4 法國麵包"},
+ {n:"碎米飯 Cơm tấm",c:"推薦",k:"越菜",img:"Cơm tấm SG (cơm sườn) ng27th9n2020 (1).jpg",e:"🍚",d:"米其林必比登 Cơm Tấm Ba Ghiền，炭烤豬排比盤子還大。",w:"84 Đặng Văn Ngữ（Yoko 附近）",day:"d4",when:"Day 4 可選晚餐"},
+ {n:"永慶街海鮮 Vĩnh Khánh",c:"推薦",k:"小吃",img:"Ăn món ốc móng tay ở quán Sài Gòn năm 2013 (20130518 212422).jpg",e:"🦐",d:"烤海鮮、炒螺、烤肉，西貢人的宵夜街。",w:"Rivergate 步行 5 分｜宵夜備選"},
+ {n:"路邊水果冰沙 Sinh tố",c:"推薦",k:"咖啡甜點",img:"Sinh tố bơ.jpg",e:"🥭",d:"酪梨、芒果、百香果冰沙，一杯幾十台幣，消暑首選。",w:"Hoàng Diệu 路邊攤，距飯店步行 4 分"},
+ {n:"越南甜湯 Chè",c:"推薦",k:"咖啡甜點",img:"Chè bà ba.jpg",e:"🍧",d:"椰奶、綠豆、珍珠、仙草，像越南版剉冰。",w:"Hồ Thị Kỷ 夜市、濱城市場"},
+ {n:"越南冰咖啡 Cà phê sữa đá",c:"推薦",k:"咖啡甜點",img:"Ca Phe Sua Da.jpg",e:"☕",d:"濃縮滴漏咖啡＋煉乳＋冰塊，大人一天一杯。",w:"Highlands（飯店旁）或任何咖啡店",day:"d4",when:"Day 4 咖啡"}
 ];
 let foodF = "全部";
 function renderFood(){
