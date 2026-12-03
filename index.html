@@ -161,6 +161,14 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:12.5px}
   .swap{display:none}
 }
 
+.grabline{margin-top:8px;font-size:13px;background:var(--sky-soft);color:#24557d;border-radius:10px;padding:6px 10px;line-height:1.5}
+.grabline span{color:var(--muted)}
+.gtable{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.gtable th,.gtable td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.gtable th{background:var(--jade);color:#fff;font-weight:700;font-size:13px}
+.gtable tr.dayrow td{background:var(--jade-soft);font-weight:700;color:var(--jade)}
+.gtable td.num{white-space:nowrap}
+.gtable small{color:var(--muted);display:block}
 /* ===== Mobile / RWD ===== */
 .bnav{display:none}
 .daynav{display:none}
@@ -170,6 +178,9 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 button,a,.si,.chip,.tab{touch-action:manipulation}
 input,select,textarea{font-size:16px}
 @media (max-width:760px){
+  .gtable{font-size:13px}
+  .gtable th,.gtable td{padding:8px 7px}
+  .gtable .hide-sm{display:none}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
   .wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
   .hero{min-height:340px}
@@ -266,6 +277,7 @@ input,select,textarea{font-size:16px}
 <nav class="top"><div class="wrap">
   <a href="#overview">✈️ 航班住宿</a>
   <a href="#days">🗓️ 每日行程</a>
+  <a href="#grab">🚕 Grab 車程</a>
   <a href="#food">🍜 必吃清單</a>
   <a href="#shop">🛍️ 伴手禮</a>
   <a href="#money">💱 匯率換算</a>
@@ -310,6 +322,14 @@ input,select,textarea{font-size:16px}
   <p class="sub">點「✓ 完成」可以打勾記錄進度；點照片可放大；「📍」直接開 Google 地圖導航。</p>
   <div class="tabs" id="tabs"></div>
   <div id="dayview"></div>
+</section>
+
+<!-- GRAB -->
+<section id="grab">
+  <h2 class="sec">🚕 Grab 車程與車資估算</h2>
+  <p class="sub">依 Grab 官方公告的胡志明市 GrabCar 4 人座計價（起跳 2 公里約 28,500₫、之後每公里約 9,800₫，另加行車時間費）估算；行李多的兩趟用 7 人座。尖峰時段、下雨或加價時會比較貴，<b>實際以 App 叫車時顯示的價格為準</b>。台幣以 1:800 換算。</p>
+  <div style="overflow-x:auto"><table class="gtable" id="grabTable"></table></div>
+  <p class="small" style="margin-top:10px" id="grabTotal"></p>
 </section>
 
 <!-- FOOD -->
@@ -402,6 +422,7 @@ const EMB = {"Bach_Dang_Quay_(52681363335).jpg": "data:image/jpeg;base64,/9j/4AA
 const IMG = f => EMB[f] || ("https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=1000");
 const MAP = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 const GIMG = q => "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(q);
+const toTWD = r => r.split("–").map(x=>Math.round(parseInt(x.replace(/,/g,""))/800)).join("–");
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -496,6 +517,33 @@ const DAYS = [
    ]}
 ];
 
+const GRAB = [
+ ["d1","16:00","機場 T2 → 換錢所（135 Đồng Khởi）","35–50 分","126,000–164,000","7 人座，行李多"],
+ ["d1","17:00","換錢所 → Rivergate 飯店","約 10 分","34,000–45,000",""],
+ ["d1","17:45","Rivergate → 阮惠步行街","約 10 分","28,000–37,000","走路 25–30 分也可以"],
+ ["d1","22:15","Lisa Nail & Spa → Rivergate","約 10 分","34,000–45,000",""],
+ ["d2","10:00","Rivergate → 粉紅教堂","約 20 分","58,000–75,000","先吃河粉的話，河粉店走到教堂"],
+ ["d2","11:00","粉紅教堂 → 鐵板牛肉","約 12 分","40,000–52,000",""],
+ ["d2","12:00","鐵板牛肉 → Oasis 錦鯉咖啡","約 10 分","34,000–45,000",""],
+ ["d2","13:30","Oasis → Pizza 4P's","約 20 分","63,000–82,000",""],
+ ["d2","16:30","Pizza 4P's → 濱城市場","走路約 10 分","—",""],
+ ["d2","18:30","濱城市場 → 裴援街","走路約 15 分","—",""],
+ ["d2","20:30","按摩 → Rivergate","約 8 分","28,000–37,000",""],
+ ["d3","09:30","Rivergate → Nhâm Café","約 25 分","75,000–98,000","以第十郡分店估算"],
+ ["d3","12:00","Nhâm Café → Saigon Centre","約 22 分","69,000–90,000",""],
+ ["d3","15:30","Saigon Centre → Rivergate","約 10 分","28,000–37,000",""],
+ ["d3","18:00","Rivergate → Đèn Lồng","約 10 分","28,000–37,000",""],
+ ["d3","19:30","按摩後 → Rivergate","約 8 分","28,000–37,000",""],
+ ["d3","20:00","（可選）Đèn Lồng → Hồ Thị Kỷ 夜市","約 15 分","46,000–60,000",""],
+ ["d4","08:45","Rivergate → Huỳnh Hoa 法國麵包","約 12 分","34,000–45,000","回飯店再一趟同價"],
+ ["d4","09:45","Rivergate → Yoko 飯店","約 35 分","137,000–179,000","7 人座，行李多"],
+ ["d4","11:00","Yoko → 安東市場","約 25 分","80,000–104,000",""],
+ ["d4","13:30","安東市場 → 大壩森","約 15 分","46,000–60,000",""],
+ ["d4","18:00","大壩森 → Yoko","約 20 分","74,000–96,000",""],
+ ["d4","19:00","（可選）Yoko → 碎米飯 Ba Ghiền","約 12 分","40,000–52,000",""],
+ ["d5","05:15","Yoko → 機場 T2","約 5 分","28,000–37,000","清晨不塞車"]
+];
+const GRAB_AT = {}; GRAB.forEach(g => GRAB_AT[g[0]+"-"+g[1]] = g);
 /* ---------- extra photos ---------- */
 const SET_IMG = {
  "抵達新山一機場":"Airport, Ho Chi Minh (LRM 20230823 150623-RR).jpg",
@@ -557,6 +605,8 @@ function renderDay(){
     if(s.tips){ const tb=document.createElement("button"); tb.className="btn"; tb.textContent="💡 小提醒 ("+s.tips.length+")"; tb.onclick=()=>document.getElementById("m-"+key).classList.toggle("open"); act.appendChild(tb); }
     if(s.map){ const a=document.createElement("a"); a.className="btn"; a.target="_blank"; a.href=MAP(s.map); a.textContent="📍 地圖"; act.appendChild(a); }
     if(s.gq || s.map){ const g=document.createElement("a"); g.className="btn"; g.target="_blank"; g.href=GIMG(s.gq||s.map); g.textContent="📷 看照片"; act.appendChild(g); }
+    const gg = GRAB_AT[current+"-"+s.t];
+    if(gg){ const gl=document.createElement("div"); gl.className="grabline"; gl.innerHTML = `🚕 ${gg[2]}｜<b>${gg[3]}</b>${gg[4]!=="—"?`｜約 ${gg[4]}₫（≈NT$${toTWD(gg[4])}）`:""}${gg[5]?`<span>・${gg[5]}</span>`:""}`; body.appendChild(gl); }
     body.appendChild(act);
     sc.appendChild(body); st.appendChild(sc); tl.appendChild(st);
   });
@@ -600,6 +650,18 @@ renderTabs(); renderDay();
     links.forEach((a,i)=>a.classList.toggle("on", i===cur));
   }
   window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+})();
+
+/* ---------- grab table ---------- */
+(function(){
+  const t=document.getElementById("grabTable"); let html='<tr><th>路線</th><th>車程</th><th>車資（越南盾）</th><th class="hide-sm">台幣</th></tr>'; let last="",lo=0,hi=0;
+  GRAB.forEach(g=>{ const d=DAYS.find(x=>x.id===g[0]);
+    if(g[0]!==last){ html+=`<tr class="dayrow"><td colspan="4">${d.tab}｜${d.date}</td></tr>`; last=g[0]; }
+    const opt=g[2].startsWith("（可選）");
+    if(g[4]!=="—" && !opt){ const [a,b]=g[4].split("–").map(x=>parseInt(x.replace(/,/g,""))); lo+=a; hi+=b; }
+    html+=`<tr><td>${g[1]} ${g[2]}${g[5]?`<small>${g[5]}</small>`:""}</td><td class="num">${g[3]}</td><td class="num">${g[4]==="—"?"免費":g[4]+"₫"}</td><td class="num hide-sm">${g[4]==="—"?"—":"NT$"+toTWD(g[4])}</td></tr>`; });
+  t.innerHTML=html;
+  document.getElementById("grabTotal").innerHTML=`五天 Grab 合計（不含可選行程、Huỳnh Hoa 回程算一趟）：約 <b>${lo.toLocaleString()}–${hi.toLocaleString()}₫</b>（≈ NT$${Math.round(lo/800).toLocaleString()}–${Math.round(hi/800).toLocaleString()}）`;
 })();
 
 /* ---------- food ---------- */
